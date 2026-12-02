@@ -1,0 +1,327 @@
+/* ============================================
+   LIVING ASCII PORTRAIT — HOME & VIEWER STYLES
+============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    color: #ffffff;
+    overflow: hidden;
+    font-family: monospace;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.hidden {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* ============================================
+   HOME SCREEN & UPLOAD DROPZONE
+============================================ */
+
+#home-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at center, #0c0c0c 0%, #000000 72%);
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+#home-screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hero-card {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 34px;
+    background: rgba(10, 10, 10, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+}
+
+.badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.26em;
+    color: #888888;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.hero-title {
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.hero-description {
+    font-size: 12px;
+    line-height: 1.65;
+    color: #999999;
+    margin-bottom: 28px;
+}
+
+/* Interactive Dropzone */
+.drop-zone {
+    border: 1px dashed rgba(255, 255, 255, 0.32);
+    border-radius: 10px;
+    padding: 34px 20px;
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+}
+
+.drop-zone.processing {
+    pointer-events: none;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.upload-icon {
+    width: 40px;
+    height: 40px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.drop-zone.processing .upload-icon {
+    border-top-color: transparent;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.upload-label {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    color: #ffffff;
+    margin-bottom: 6px;
+}
+
+.upload-hint {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: #777777;
+}
+
+.home-message {
+    margin-top: 14px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #ff7b7b;
+    min-height: 16px;
+}
+
+.secondary-btn {
+    margin-top: 10px;
+    background: transparent;
+    border: none;
+    color: #888888;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    cursor: pointer;
+    padding: 6px 10px;
+    transition: color 0.2s ease;
+}
+
+.secondary-btn:hover {
+    color: #ffffff;
+}
+
+/* ============================================
+   FULL-SCREEN ASCII CANVAS & FLOATING UI
+============================================ */
+
+#wallpaper {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Top-left floating bar */
+#top-controls {
+    position: fixed;
+    top: 20px;
+    left: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    z-index: 20;
+    transition: opacity 0.35s ease;
+}
+
+.pill-btn {
+    background: rgba(0, 0, 0, 0.72);
+    color: #cccccc;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.pill-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.pill-btn.active {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+/* Minimal bottom-center title */
+#status {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.45;
+    transition: opacity 0.35s ease;
+}
+
+#status .title {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: #ffffff;
+    margin-bottom: 4px;
+}
+
+#status .subtitle {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: #999999;
+}
+
+/* Bottom-right cursive credit */
+#signature {
+    position: fixed;
+    bottom: 20px;
+    right: 36px;
+    padding: 0 10px;
+    font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.78);
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+    pointer-events: none;
+    z-index: 40;
+    white-space: nowrap;
+}
+
+/* Debug overlay (toggled with D) */
+#debug-info {
+    position: fixed;
+    top: 62px;
+    left: 22px;
+    font-family: monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #00ff99;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(0, 255, 153, 0.35);
+    padding: 10px 14px;
+    border-radius: 4px;
+    white-space: pre;
+    pointer-events: none;
+    z-index: 25;
+    display: none;
+}
+
+body.debug-mode #debug-info {
+    display: block;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+    .hero-card {
+        padding: 30px 22px;
+    }
+
+    .hero-title {
+        font-size: 16px;
+        letter-spacing: 0.18em;
+    }
+
+    #top-controls {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+    }
+
+    #status {
+        bottom: 48px;
+    }
+
+    #status .title {
+        font-size: 9px;
+        letter-spacing: 0.2em;
+    }
+
+    #status .subtitle {
+        font-size: 8px;
+        letter-spacing: 0.14em;
+    }
+
+    #signature {
+        bottom: 14px;
+        right: 20px;
+        font-size: 20px;
+    }
+}

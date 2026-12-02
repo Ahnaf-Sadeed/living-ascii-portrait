@@ -1,0 +1,1 @@
+window.PORTRAIT_DATA = null;
