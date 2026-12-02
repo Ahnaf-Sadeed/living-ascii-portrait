@@ -1,5 +1,7 @@
+
 /* ============================================
-   LIVING ASCII PORTRAIT — HOME & VIEWER STYLES
+   LIVING ASCII PORTRAIT
+   BIRTHDAY EDITION
 ============================================ */
 
 * {
@@ -12,8 +14,8 @@ html,
 body {
     width: 100%;
     height: 100%;
-    background: #000000;
-    color: #ffffff;
+    background: #000;
+    color: #fff;
     overflow: hidden;
     font-family: monospace;
     user-select: none;
@@ -25,8 +27,9 @@ body {
     pointer-events: none !important;
 }
 
+
 /* ============================================
-   HOME SCREEN & UPLOAD DROPZONE
+   HOME SCREEN
 ============================================ */
 
 #home-screen {
@@ -35,12 +38,19 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    background: radial-gradient(circle at center, #0c0c0c 0%, #000000 72%);
+    padding: 20px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #111 0%,
+            #050505 48%,
+            #000 100%
+        );
     z-index: 30;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.45s ease;
+    transition: opacity 0.5s ease;
+    overflow-y: auto;
 }
 
 #home-screen.active {
@@ -50,76 +60,125 @@ body {
 
 .hero-card {
     width: 100%;
-    max-width: 480px;
-    padding: 40px 34px;
-    background: rgba(10, 10, 10, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    max-width: 470px;
+    padding: 38px 32px;
+    background: rgba(12, 12, 12, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 14px;
     text-align: center;
-    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 20px 90px rgba(0, 0, 0, 0.8);
 }
 
 .badge {
     display: inline-block;
     font-size: 9px;
-    letter-spacing: 0.26em;
-    color: #888888;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 5px 12px;
+    letter-spacing: 0.24em;
+    color: #999;
+    border: 1px solid #333;
+    padding: 7px 13px;
     border-radius: 999px;
-    margin-bottom: 18px;
+    margin-bottom: 22px;
 }
 
 .hero-title {
-    font-size: 21px;
+    font-size: 25px;
     font-weight: 600;
-    letter-spacing: 0.24em;
-    color: #ffffff;
-    margin-bottom: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.23em;
+    color: white;
+}
+
+.hero-title span {
+    display: block;
+    color: #999;
 }
 
 .hero-description {
-    font-size: 12px;
-    line-height: 1.65;
-    color: #999999;
-    margin-bottom: 28px;
+    max-width: 340px;
+    margin: 14px auto 28px;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #888;
 }
 
-/* Interactive Dropzone */
+
+/* ============================================
+   NAME INPUT
+============================================ */
+
+.name-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.name-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: #aaa;
+}
+
+#birthday-name {
+    width: 100%;
+    height: 46px;
+    padding: 0 15px;
+    border: 1px solid #353535;
+    border-radius: 7px;
+    outline: none;
+    background: #080808;
+    color: #fff;
+    font-family: monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    transition: border-color 0.25s;
+}
+
+#birthday-name::placeholder {
+    color: #555;
+}
+
+#birthday-name:focus {
+    border-color: #aaa;
+}
+
+
+/* ============================================
+   UPLOAD DROPZONE
+============================================ */
+
 .drop-zone {
-    border: 1px dashed rgba(255, 255, 255, 0.32);
-    border-radius: 10px;
-    padding: 34px 20px;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 9px;
+    padding: 30px 18px;
     background: rgba(255, 255, 255, 0.02);
     cursor: pointer;
-    transition: border-color 0.25s ease, background 0.25s ease, transform 0.2s ease;
+    transition: all 0.25s ease;
 }
 
 .drop-zone:hover,
 .drop-zone.drag-over {
-    border-color: #ffffff;
-    background: rgba(255, 255, 255, 0.06);
+    border-color: white;
+    background: rgba(255, 255, 255, 0.055);
     transform: translateY(-2px);
 }
 
 .drop-zone.processing {
     pointer-events: none;
     border-style: solid;
-    border-color: rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.04);
+    border-color: #aaa;
 }
 
 .upload-icon {
     width: 40px;
     height: 40px;
-    margin: 0 auto 14px;
+    margin: 0 auto 13px;
+    border: 1px solid #555;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 22px;
-    color: #ffffff;
 }
 
 .drop-zone.processing .upload-icon {
@@ -134,46 +193,52 @@ body {
 }
 
 .upload-label {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.24em;
-    color: #ffffff;
-    margin-bottom: 6px;
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
 }
 
 .upload-hint {
     font-size: 10px;
-    letter-spacing: 0.08em;
-    color: #777777;
+    line-height: 1.8;
+    color: #777;
 }
 
 .home-message {
-    margin-top: 14px;
+    min-height: 20px;
+    margin-top: 13px;
     font-size: 11px;
     line-height: 1.5;
-    color: #ff7b7b;
-    min-height: 16px;
+    color: #ff7777;
 }
 
 .secondary-btn {
     margin-top: 10px;
     background: transparent;
     border: none;
-    color: #888888;
+    color: #888;
     font-family: monospace;
     font-size: 10px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
     cursor: pointer;
-    padding: 6px 10px;
-    transition: color 0.2s ease;
+    padding: 7px;
 }
 
 .secondary-btn:hover {
-    color: #ffffff;
+    color: white;
 }
 
+.home-footer {
+    margin-top: 28px;
+    color: #555;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+}
+
+
 /* ============================================
-   FULL-SCREEN ASCII CANVAS & FLOATING UI
+   CANVAS
 ============================================ */
 
 #wallpaper {
@@ -182,82 +247,90 @@ body {
     width: 100%;
     height: 100%;
     display: block;
+    z-index: 1;
 }
 
-/* Top-left floating bar */
+
+/* ============================================
+   TOP CONTROLS
+============================================ */
+
 #top-controls {
     position: fixed;
-    top: 20px;
-    left: 22px;
+    top: 17px;
+    left: 20px;
     display: flex;
     flex-wrap: wrap;
+    gap: 9px;
     align-items: center;
-    gap: 10px;
     z-index: 20;
-    transition: opacity 0.35s ease;
+    transition: opacity 0.3s;
 }
 
 .pill-btn {
-    background: rgba(0, 0, 0, 0.72);
-    color: #cccccc;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(0, 0, 0, 0.82);
+    color: #ccc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 999px;
-    padding: 7px 14px;
+    padding: 8px 13px;
     font-family: monospace;
-    font-size: 10px;
-    letter-spacing: 0.16em;
+    font-size: 9px;
+    letter-spacing: 0.12em;
     cursor: pointer;
-    backdrop-filter: blur(6px);
-    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    backdrop-filter: blur(7px);
+    transition: all 0.2s;
 }
 
 .pill-btn:hover {
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.55);
-    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    border-color: white;
+    background: #171717;
 }
 
 .pill-btn.active {
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.75);
-    background: rgba(255, 255, 255, 0.14);
+    color: white;
+    border-color: white;
 }
 
-/* Minimal bottom-center title */
+
+/* ============================================
+   STATUS
+============================================ */
+
 #status {
     position: fixed;
-    bottom: 20px;
+    bottom: 22px;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
+    z-index: 15;
     pointer-events: none;
-    z-index: 10;
-    opacity: 0.45;
-    transition: opacity 0.35s ease;
+    opacity: 0.5;
 }
 
 #status .title {
-    font-size: 11px;
-    letter-spacing: 0.28em;
-    color: #ffffff;
-    margin-bottom: 4px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    margin-bottom: 5px;
 }
 
 #status .subtitle {
-    font-size: 9px;
-    letter-spacing: 0.2em;
-    color: #999999;
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    color: #999;
 }
 
-/* Bottom-right cursive credit */
+
+/* ============================================
+   SIGNATURE
+============================================ */
+
 #signature {
     position: fixed;
-    bottom: 20px;
-    right: 36px;
-    padding: 0 10px;
-    font-family: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
-    font-size: 26px;
-    letter-spacing: 0.04em;
+    bottom: 18px;
+    right: 30px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 25px;
     color: rgba(255, 255, 255, 0.78);
     text-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
     pointer-events: none;
@@ -265,19 +338,22 @@ body {
     white-space: nowrap;
 }
 
-/* Debug overlay (toggled with D) */
+
+/* ============================================
+   DEBUG
+============================================ */
+
 #debug-info {
     position: fixed;
-    top: 62px;
-    left: 22px;
-    font-family: monospace;
-    font-size: 11px;
-    line-height: 1.5;
-    color: #00ff99;
-    background: rgba(0, 0, 0, 0.8);
-    border: 1px solid rgba(0, 255, 153, 0.35);
+    top: 65px;
+    left: 20px;
     padding: 10px 14px;
-    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(0, 255, 153, 0.4);
+    border-radius: 5px;
+    color: #00ff99;
+    font-size: 10px;
+    line-height: 1.6;
     white-space: pre;
     pointer-events: none;
     z-index: 25;
@@ -288,40 +364,46 @@ body.debug-mode #debug-info {
     display: block;
 }
 
-/* Mobile responsiveness */
+
+/* ============================================
+   MOBILE
+============================================ */
+
 @media (max-width: 640px) {
+
     .hero-card {
-        padding: 30px 22px;
+        padding: 30px 21px;
     }
 
     .hero-title {
-        font-size: 16px;
-        letter-spacing: 0.18em;
+        font-size: 20px;
     }
 
     #top-controls {
-        top: 14px;
-        left: 14px;
-        right: 14px;
+        top: 12px;
+        left: 10px;
+        right: 10px;
+        gap: 6px;
+    }
+
+    .pill-btn {
+        padding: 7px 9px;
+        font-size: 8px;
     }
 
     #status {
-        bottom: 48px;
-    }
-
-    #status .title {
-        font-size: 9px;
-        letter-spacing: 0.2em;
-    }
-
-    #status .subtitle {
-        font-size: 8px;
-        letter-spacing: 0.14em;
+        bottom: 55px;
     }
 
     #signature {
-        bottom: 14px;
-        right: 20px;
+        right: 15px;
+        bottom: 13px;
         font-size: 20px;
+    }
+
+    #debug-info {
+        top: 55px;
+        left: 10px;
+        font-size: 9px;
     }
 }

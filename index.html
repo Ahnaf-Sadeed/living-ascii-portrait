@@ -1,22 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <title>Living ASCII Portrait | Birthday Edition</title>
 
-    <meta
-        name="theme-color"
-        content="#000000"
-    >
-
-    <title>Living ASCII Portrait</title>
-
-    <!-- Cursive font for bottom-right signature -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
@@ -26,87 +18,125 @@
 
 <body>
 
-    <!-- Hidden file input -->
+    <!-- IMAGE INPUT -->
     <input
         type="file"
         id="image-input"
-        accept="image/png, image/jpeg, image/webp"
+        accept="image/png,image/jpeg,image/webp"
         hidden
     >
 
-    <!-- ==========================================
-         HOME / LANDING SCREEN
-    =========================================== -->
+    <!-- HOME SCREEN -->
     <main id="home-screen" class="active">
-        <div class="hero-card">
-            <div class="badge">INTERACTIVE TYPOGRAPHY ENGINE</div>
 
-            <h1 class="hero-title">LIVING ASCII PORTRAIT</h1>
+        <div class="hero-card">
+
+            <div class="badge">A MATHEMATICAL BIRTHDAY EXPERIENCE</div>
+
+            <h1 class="hero-title">
+                LIVING ASCII
+                <span>PORTRAIT</span>
+            </h1>
 
             <p class="hero-description">
-                Enter any portrait photo. AI background removal isolates the subject and converts it into living monochrome ASCII art.
+                A photograph transformed into living ASCII art.
+                A little mathematics, a lot of celebration.
             </p>
 
-            <!-- Primary Upload Dropzone -->
-            <div id="drop-zone" class="drop-zone" role="button" tabindex="0">
-                <div id="upload-icon" class="upload-icon">+</div>
-                <div id="upload-label" class="upload-label">ENTER AN IMAGE</div>
-                <div id="upload-hint" class="upload-hint">Click to browse or drag &amp; drop (PNG, JPG, WEBP)</div>
+            <!-- NAME INPUT -->
+            <div class="name-group">
+                <label for="birthday-name">WHOSE BIRTHDAY IS IT?</label>
+
+                <input
+                    type="text"
+                    id="birthday-name"
+                    placeholder="ENTER A NAME..."
+                    maxlength="24"
+                    autocomplete="off"
+                >
             </div>
 
-            <!-- Error / status message on Home screen -->
+            <!-- IMAGE DROPZONE -->
+            <div id="drop-zone" class="drop-zone" role="button" tabindex="0">
+
+                <div id="upload-icon" class="upload-icon">+</div>
+
+                <div id="upload-label" class="upload-label">
+                    ENTER A PHOTOGRAPH
+                </div>
+
+                <div id="upload-hint" class="upload-hint">
+                    Click to browse or drag and drop
+                    <br>
+                    PNG, JPG, WEBP
+                </div>
+
+            </div>
+
             <div id="home-message" class="home-message"></div>
 
-            <!-- Secondary option to view existing portrait-data.js -->
             <button id="demo-btn" class="secondary-btn" type="button">
                 LOAD SAVED PORTRAIT
             </button>
+
+            <div class="home-footer">
+                DESIGNED AND DEVELOPED BY AHNAF SADEED
+            </div>
+
         </div>
+
     </main>
 
-    <!-- ==========================================
-         LIVE ASCII OUTPUT SCREEN
-    =========================================== -->
+
+    <!-- MAIN CANVAS -->
     <canvas id="wallpaper"></canvas>
 
-    <!-- Minimal top-left floating controls -->
+
+    <!-- TOP CONTROLS -->
     <div id="top-controls" class="hidden">
+
         <button id="back-home-btn" class="pill-btn" type="button">
             &larr; HOME
         </button>
 
         <button id="change-image-btn" class="pill-btn" type="button">
-            ENTER NEW IMAGE
+            NEW PORTRAIT
         </button>
 
         <button id="closeup-btn" class="pill-btn hidden" type="button">
             FACE CLOSE-UP: OFF
         </button>
+
     </div>
 
-    <!-- Minimal bottom-center title -->
+
+    <!-- BOTTOM STATUS -->
     <div id="status" class="hidden">
+
         <div class="title">
-            LIVING ASCII PORTRAIT
+            LIVING ASCII CELEBRATION
         </div>
 
         <div class="subtitle">
             MOVE YOUR CURSOR TO INTERACT
         </div>
+
     </div>
 
-    <!-- Bottom-right cursive signature -->
+
+    <!-- SIGNATURE -->
     <div id="signature">
         by Ahnaf Sadeed
     </div>
 
-    <!-- Calibration / info overlay (toggled with D) -->
+
+    <!-- DEBUG INFORMATION -->
     <div id="debug-info"></div>
 
-    <!-- Pre-generated default portrait data -->
-    <script src="portrait-data.js"></script>
 
-    <!-- Main UI & Canvas animation engine -->
+    <!-- SCRIPTS -->
+    <script src="portrait-data.js"></script>
+    <script src="birthday.js"></script>
     <script src="wallpaper.js"></script>
 
 </body>
