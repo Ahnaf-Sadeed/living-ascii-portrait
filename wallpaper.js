@@ -193,28 +193,42 @@ async function processUploadedImage(file) {
     setProcessingState(true);
 
     try {
-        const response = await fetch("/api/convert", {
-            method: "POST",
-            headers: {
-                "Content-Type": file.type
-            },
-            body: file
-        });
+        const isLocalPythonHost =
+            window.location.hostname === "127.0.0.1" ||
+            window.location.hostname === "localhost";
 
-        const contentType = response.headers.get("content-type") || "";
+        let result = null;
 
-        if (!contentType.includes("application/json")) {
-            throw new Error("Python server not detected. Run python tools/server.py.");
+        if (isLocalPythonHost) {
+            const response = await fetch("/api/convert", {
+                method: "POST",
+                headers: { "Content-Type": file.type },
+                body: file
+            });
+
+            const contentType = response.headers.get("content-type") || "";
+            if (contentType.includes("application/json")) {
+                result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.error || "Portrait conversion failed.");
+                }
+            }
         }
 
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "Portrait conversion failed.");
+        if (!result) {
+            if (!window.BrowserPortraitConverter) {
+                throw new Error("In-browser portrait converter not loaded.");
+            }
+            result = await window.BrowserPortraitConverter.convertFile(
+                file,
+                statusText => {
+                    uploadHint.textContent = statusText;
+                }
+            );
         }
 
         if (!Array.isArray(result.grid) || !result.grid.length) {
-            throw new Error("The server returned an empty portrait.");
+            throw new Error("Portrait conversion returned an empty grid.");
         }
 
         window.PORTRAIT_DATA = result;
