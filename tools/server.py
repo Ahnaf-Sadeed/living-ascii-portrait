@@ -2,21 +2,20 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import io
 import json
+import os
 import sys
 import traceback
 
 from PIL import Image
 
-# Ensure tools/ directory is importable regardless of working directory
 TOOLS_DIR = Path(__file__).resolve().parent
 ROOT_DIR = TOOLS_DIR.parent
 sys.path.insert(0, str(TOOLS_DIR))
 
-from convert import get_session, process_image, CUTOUT, export_data
+from convert import get_session, process_image
 
-
-HOST = "127.0.0.1"
-PORT = 8000
+HOST = os.environ.get("HOST", "127.0.0.1")
+PORT = int(os.environ.get("PORT", "8000"))
 
 print("Loading U2Net background-removal model (one-time startup)...")
 MODEL_SESSION = get_session()
@@ -27,9 +26,20 @@ class PortraitRequestHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
 
+    def send_cors_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_cors_headers()
+        self.end_headers()
+
     def send_json(self, status_code, payload):
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status_code)
+        self.send_cors_headers()
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -49,15 +59,10 @@ class PortraitRequestHandler(SimpleHTTPRequestHandler):
             raw_bytes = self.rfile.read(content_length)
             original = Image.open(io.BytesIO(raw_bytes))
 
-            cropped, grid, closeup_grid = process_image(
+            _, grid, closeup_grid = process_image(
                 original,
                 session=MODEL_SESSION
             )
-
-            # Save latest cutout and portrait-data.js
-            CUTOUT.parent.mkdir(parents=True, exist_ok=True)
-            cropped.save(CUTOUT)
-            export_data(grid, closeup_grid)
 
             payload = {
                 "width": len(grid[0]),
